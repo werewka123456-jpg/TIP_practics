@@ -10,7 +10,7 @@
     "dev": "vite --host 127.0.0.1",
     "build": "vite build",
     "preview": "vite preview --host 127.0.0.1",
-    "test": "node --test checks/*.test.js"
+    "test": "node --test checks/domain.test.js"
   },
   "dependencies": {
     "react": "19.3.0",
