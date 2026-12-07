@@ -25,12 +25,18 @@ export function useTaskData({ api, filters }) {
     setStatus('loading');
     setError(null);
 
+    // --- ВРЕМЕННЫЕ ЛОГИ ДЛЯ КР (Задание 2) ---
+    console.log('1. Начало загрузки:', true, snapshot.tasks.length);
+
     async function load() {
       try {
         const data = await api.loadInitialData({ q, completed, priority, categoryId }, { signal: controller.signal });
         if (active) {
           setSnapshot(data);
           setStatus('ready');
+          
+          // --- ВРЕМЕННЫЕ ЛОГИ ДЛЯ КР (Задание 2) ---
+          console.log('2. Данные получены:', false, data.tasks.length);
         }
       } catch (err) {
         if (active && !controller.signal.aborted) {
